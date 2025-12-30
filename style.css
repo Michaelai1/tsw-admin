@@ -1,0 +1,544 @@
+/* ============================================
+   CSS VARIABLES - Modern SaaS Navy & Blue Theme
+   ============================================ */
+:root {
+    /* Backgrounds */
+    --slate-950: #0f172a; /* Deep Navy - Main Background */
+    --slate-900: #1e293b; /* Lighter Navy - Cards/Sidebar */
+    --slate-800: #334155; /* Borders/Separators */
+    
+    /* Primary Accent */
+    --primary-500: #3b82f6; /* Royal Blue - Buttons/Links */
+    --primary-600: #2563eb; /* Darker Blue - Hover states */
+    --primary-glow: rgba(59, 130, 246, 0.5);
+    
+    /* Text */
+    --white: #f8fafc; /* Bright White */
+    --muted: #94a3b8; /* Blue-Grey Text */
+}
+
+/* ============================================
+   MOBILE SCANNER STYLES
+   (Existing styles - do not modify)
+   ============================================ */
+
+/* Mobile Login Screen & Scanner Styles */
+.login-screen,
+.scanner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+    background: #0f172a;
+}
+
+.login-card,
+.scanner-card {
+    width: 100%;
+    max-width: 400px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.login-input,
+.scanner-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.login-input:focus,
+.scanner-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.login-btn,
+.scanner-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--primary-500);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.login-btn:hover,
+.scanner-btn:hover {
+    background: var(--primary-600);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   DESKTOP ADMIN DASHBOARD STYLES
+   (New styles - appended to support admin.html)
+   ============================================ */
+
+/* Dashboard Layout - Only apply when body has sidebar + main-content structure */
+body:has(.sidebar + .main-content),
+body:has(> .sidebar) {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+/* Sidebar */
+body:has(.sidebar) .sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--slate-900); /* Lighter Navy - Cards/Sidebar */
+    border-right: 1px solid var(--slate-800);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+body:has(.sidebar) .sidebar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-500);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--slate-800);
+}
+
+body:has(.sidebar) .sidebar .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+body:has(.sidebar) .sidebar .nav-link {
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+
+body:has(.sidebar) .sidebar .nav-link:hover {
+    background: var(--slate-800);
+    color: var(--primary-500);
+}
+
+body:has(.sidebar) .sidebar .nav-link.active {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary-500);
+    border-left: 3px solid var(--primary-500);
+}
+
+body:has(.sidebar) .sidebar .logout-btn {
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    width: 100%;
+}
+
+body:has(.sidebar) .sidebar .logout-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Main Content */
+body:has(.sidebar) .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--slate-950); /* Deep Navy - Main Background */
+}
+
+/* Search Bar - Command Bar Style */
+body:has(.sidebar) .search-bar {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    background: #1e293b;
+    border: none;
+    border-radius: 6px;
+    color: #f1f5f9;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+body:has(.sidebar) .search-bar:focus {
+    outline: none;
+    background: var(--slate-800);
+    box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+body:has(.sidebar) .search-bar::placeholder {
+    color: #94a3b8;
+}
+
+body:has(.sidebar) .header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--slate-800);
+    background: var(--slate-950);
+}
+
+/* Data Tables */
+body:has(.sidebar) .data-table,
+body:has(.sidebar) table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body:has(.sidebar) .data-table thead,
+body:has(.sidebar) table thead {
+    background: var(--slate-950); /* Deep Navy */
+}
+
+body:has(.sidebar) .data-table th,
+body:has(.sidebar) table th {
+    background: var(--slate-950); /* Deep Navy - Darker than row */
+    color: var(--muted); /* Blue-Grey Text */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 1rem;
+    height: 48px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid var(--slate-800);
+}
+
+body:has(.sidebar) .data-table td,
+body:has(.sidebar) table td {
+    padding: 0 1rem;
+    height: 60px;
+    border-bottom: 1px solid var(--slate-800);
+    color: var(--white); /* Bright White */
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+body:has(.sidebar) .data-table tbody tr,
+body:has(.sidebar) table tbody tr {
+    transition: background 0.2s;
+}
+
+body:has(.sidebar) .data-table tbody tr:hover,
+body:has(.sidebar) table tbody tr:hover {
+    background: var(--slate-900); /* Highlight row on hover */
+}
+
+body:has(.sidebar) .data-table tbody tr:last-child td,
+body:has(.sidebar) table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Action Buttons - Edit Button */
+body:has(.sidebar) .edit-btn {
+    background: transparent;
+    border: 1px solid #334155;
+    color: #64748b; /* Subtle gray */
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+}
+
+body:has(.sidebar) .edit-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #475569;
+    color: #f1f5f9; /* White on hover */
+}
+
+/* Status Badges */
+body:has(.sidebar) .badge,
+body:has(.sidebar) .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Pill-shaped */
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Badge Colors - Active/In Shop (Emerald) */
+body:has(.sidebar) .badge.in_shop,
+body:has(.sidebar) .badge.active,
+body:has(.sidebar) .status-badge.status-available,
+body:has(.sidebar) .status-badge.status-in_shop {
+    background: rgba(16, 185, 129, 0.1); /* bg-emerald-500/10 */
+    color: #10b981; /* text-emerald-500 */
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Badge Colors - Checked Out/Inactive (Blue) */
+body:has(.sidebar) .badge.checked_out,
+body:has(.sidebar) .badge.inactive,
+body:has(.sidebar) .status-badge.status-checked-out,
+body:has(.sidebar) .status-badge.status-checked_out {
+    background: rgba(59, 130, 246, 0.1); /* bg-blue-500/10 */
+    color: var(--primary-500); /* Royal Blue */
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Additional status variants */
+body:has(.sidebar) .badge.maintenance,
+body:has(.sidebar) .status-badge.status-maintenance {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Modals */
+body:has(.sidebar) .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.8); /* Deep Navy with opacity */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+}
+
+body:has(.sidebar) .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+body:has(.sidebar) .modal {
+    background: var(--slate-900); /* Lighter Navy - Cards */
+    border: 1px solid var(--slate-800);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2); /* Shadow XL */
+    transform: scale(0.95);
+    transition: transform 0.2s;
+}
+
+body:has(.sidebar) .modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+body:has(.sidebar) .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+body:has(.sidebar) .modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-500);
+}
+
+body:has(.sidebar) .close-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+body:has(.sidebar) .close-btn:hover {
+    background: var(--slate-800);
+    color: var(--white);
+}
+
+/* Modal Inputs - Match login input styling */
+body:has(.sidebar) .form-input,
+body:has(.sidebar) .form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--slate-950); /* Deep Navy */
+    border: 1px solid var(--slate-800);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    margin-bottom: 1rem;
+}
+
+body:has(.sidebar) .form-input:focus,
+body:has(.sidebar) .form-select:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+body:has(.sidebar) .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+body:has(.sidebar) .form-group {
+    margin-bottom: 1.25rem;
+}
+
+body:has(.sidebar) .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+body:has(.sidebar) .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+body:has(.sidebar) .btn-primary {
+    background: var(--primary-500);
+    color: var(--white);
+}
+
+body:has(.sidebar) .btn-primary:hover {
+    background: var(--primary-600);
+    transform: translateY(-1px);
+}
+
+body:has(.sidebar) .btn-secondary {
+    background: var(--slate-900);
+    color: var(--muted);
+    border: 1px solid var(--slate-800);
+}
+
+body:has(.sidebar) .btn-secondary:hover {
+    background: var(--slate-800);
+    color: var(--white);
+}
+
+/* Tabs */
+body:has(.sidebar) .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+body:has(.sidebar) .tab {
+    padding: 0.625rem 1.25rem;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+}
+
+body:has(.sidebar) .tab:hover {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body:has(.sidebar) .tab.active {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+}
+
+/* Table Container - Card Style */
+body:has(.sidebar) .table-container {
+    background: var(--slate-900);
+    border: 1px solid var(--slate-800);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+body:has(.sidebar) .content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+}
+
+/* Utility Classes */
+body:has(.sidebar) .loading {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--muted);
+}
+
+body:has(.sidebar) .empty-state {
+    text-align: center;
+    padding: 3.75rem 1.25rem;
+    color: var(--muted);
+}
+
+body:has(.sidebar) .empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Scrollbar Styling */
+body:has(.sidebar) ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body:has(.sidebar) ::-webkit-scrollbar-track {
+    background: var(--slate-950);
+}
+
+body:has(.sidebar) ::-webkit-scrollbar-thumb {
+    background: var(--slate-800);
+    border-radius: 4px;
+}
+
+body:has(.sidebar) ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-500);
+}
+

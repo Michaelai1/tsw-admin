@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a; /* Deep Navy - Main Background */
+            color: #f8fafc;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        body.dashboard-unlocked {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1e293b; /* Lighter Navy - Cards/Sidebar */
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6; /* Royal Blue */
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #334155;
+            color: #3b82f6; /* Royal Blue */
+        }
+
+        .nav-link.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6; /* Royal Blue */
+            border-left: 3px solid #3b82f6;
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #0f172a; /* Deep Navy - Main Background */
+        }
+
+        .header {
+            padding: 24px 32px;
+            border-bottom: 1px solid #334155;
+            background: #0f172a; /* Deep Navy */
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            padding: 12px 20px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .add-btn {
+            padding: 12px 24px;
+            background: #3b82f6; /* Royal Blue - primary-500 */
+            color: #f8fafc;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: #2563eb; /* Darker Blue - primary-600 */
+            transform: translateY(-1px);
+        }
+
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #3b82f6; /* Royal Blue */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+
+        .search-bar::placeholder {
+            color: #666;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #a0a0a0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .tab:hover {
+            background: #252525;
+            color: #e5e5e5;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            background: #0f172a; /* Deep Navy - Main Background */
+        }
+
+        .table-container {
+            background: #1e293b; /* Lighter Navy - Cards */
+            border: 1px solid #334155;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #1f1f1f;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #1f1f1f;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .photo-cell {
+            width: 60px;
+        }
+
+        .photo {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .status-checked-out {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6; /* Royal Blue */
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .status-maintenance {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .condition-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .condition-excellent {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .condition-good {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .condition-fair {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .condition-poor {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .edit-btn {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .edit-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 32px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3b82f6; /* Royal Blue */
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #1f1f1f;
+            color: #e5e5e5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #a0a0a0;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a; /* Deep Navy */
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #3b82f6; /* Royal Blue */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #3b82f6; /* Royal Blue */
+            color: #f8fafc; /* Bright White */
+        }
+
+        .btn-primary:hover {
+            background: #2563eb; /* Darker Blue - Hover */
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #1f1f1f;
+            color: #a0a0a0;
+            border: 1px solid #2a2a2a;
+        }
+
+        .btn-secondary:hover {
+            background: #252525;
+            color: #e5e5e5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #a0a0a0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a3a;
+        }
+
+        /* Lock Screen Overlay - Enterprise SaaS Design */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0f172a; /* Deep Navy - Main Background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1.5rem;
+        }
+
+        .lock-screen.hidden {
+            display: none;
+        }
+
+        /* Login Card - The "Box" */
+        .admin-login-card {
+            width: 400px; /* Fixed width */
+            background: #1e293b; /* Lighter Navy - Cards */
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 48px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); /* Deep, soft shadow */
+        }
+
+        /* Typography Hierarchy */
+        .login-brand {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em; /* Tracking-widest */
+            color: #64748b; /* Slate-500 */
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .login-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .login-instruction {
+            font-size: 0.875rem;
+            color: #94a3b8; /* Slate-400 */
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Input Field */
+        .lock-input {
+            width: 100%;
+            height: 56px;
+            padding: 0 1rem;
+            background: #0f172a; /* Deep Navy */
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .lock-input:focus {
+            outline: none;
+            border-color: #3b82f6; /* Royal Blue */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* Blue glow */
+        }
+
+        .lock-input.error {
+            border-color: #ef4444;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Button - The Call to Action */
+        .lock-btn {
+            width: 100%;
+            height: 56px; /* Match Input height */
+            padding: 0;
+            background: #3b82f6; /* Royal Blue */
+            color: #f8fafc; /* Bright White */
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lock-btn:hover {
+            background: #2563eb; /* Darker Blue - Hover */
+            transform: translateY(-1px); /* Tactile feel */
+        }
+
+        .lock-btn:active {
+            transform: translateY(0);
+        }
+
+        .lock-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            min-height: 1.25rem;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Lock Screen Overlay -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="admin-login-card">
+            <div class="login-brand">NextGen AI</div>
+            <h2 class="login-title">ADMIN CONSOLE</h2>
+            <p class="login-instruction">Enter Security PIN</p>
+            <form id="lockForm" onsubmit="handleLockSubmit(event)">
+                <input 
+                    type="password" 
+                    id="pinInput" 
+                    class="lock-input" 
+                    placeholder=""
+                    autocomplete="off"
+                    autofocus
+                />
+                <div class="lock-error" id="lockError"></div>
+                <button type="submit" class="lock-btn">UNLOCK</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">Manager Dashboard</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link active" data-view="inventory">
+                <span>📦</span>
+                <span>Inventory</span>
+            </a>
+            <a href="#" class="nav-link" data-view="crew">
+                <span>👥</span>
+                <span>Crew List</span>
+            </a>
+        </nav>
+        <button class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <input 
+                type="text" 
+                class="search-bar" 
+                id="searchInput" 
+                placeholder="Search by name, ID, or phone number..."
+            />
+            <button class="add-btn" id="addToolBtn" onclick="openAddToolModal()" style="display: none;">
+                <span>+</span>
+                <span>Add New Tool</span>
+            </button>
+            <button class="add-btn" id="addCrewBtn" onclick="openAddCrewModal()" style="display: none;">
+                <span>+</span>
+                <span>Add Crew Member</span>
+            </button>
+        </div>
+
+        <div class="content-area">
+            <!-- Inventory View -->
+            <div id="inventoryView" class="view active">
+                <div class="table-container">
+                    <table id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th class="photo-cell">Photo</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Condition</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading inventory...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Crew View -->
+            <div id="crewView" class="view" style="display: none;">
+                <div class="table-container">
+                    <table id="crewTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Login ID</th>
+                                <th>Phone Number</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crewTableBody">
+                            <tr>
+                                <td colspan="4" class="loading">Click "Crew Table" tab to load data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Tool Modal -->
+    <div class="modal-overlay" id="toolModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Tool</h3>
+                <button class="close-btn" onclick="closeModal('toolModal')">&times;</button>
+            </div>
+            <form id="toolEditForm">
+                <input type="hidden" id="toolEditId" />
+                <div class="form-group">
+                    <label class="form-label" for="toolEditName">Name</label>
+                    <input 
+                        type="text" 
+                        id="toolEditName" 
+                        class="form-input" 
+                        required 
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="toolEditCondition">Condition</label>
+                    <select id="toolEditCondition" class="form-select" required>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('toolModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Crew Modal -->
+    <div class="modal-overlay" id="crewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Crew Member</h3>
+                <button class="close-btn" onclick="closeModal('crewModal')">&times;</button>
+            </div>
+            <form id="crewEditForm">
+                <input type="hidden" id="crewEditId" />
+                <div class="form-group">
+                    <label class="form-label" for="crewEditName">Name</label>
+                    <input 
+                        type="text" 
+                        id="crewEditName" 
+                        class="form-input" 
+                        required 
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="crewEditPhone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="crewEditPhone" 
+                        class="form-input" 
+                        required 
+                    />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('crewModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Tool Modal -->
+    <div class="modal-overlay" id="addToolModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Tool</h3>
+                <button class="close-btn" onclick="closeModal('addToolModal')">&times;</button>
+            </div>
+            <form id="addToolForm">
+                <div class="form-group">
+                    <label class="form-label" for="addToolName">Tool Name</label>
+                    <input 
+                        type="text" 
+                        id="addToolName" 
+                        class="form-input" 
+                        placeholder="Enter tool name"
+                        required 
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="addToolId">Tool ID</label>
+                    <input 
+                        type="text" 
+                        id="addToolId" 
+                        class="form-input" 
+                        placeholder="Enter tool ID"
+                        required 
+                    />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addToolModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Tool</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Crew Modal -->
+    <div class="modal-overlay" id="addCrewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Crew Member</h3>
+                <button class="close-btn" onclick="closeModal('addCrewModal')">&times;</button>
+            </div>
+            <form id="addCrewForm">
+                <div class="form-group">
+                    <label class="form-label" for="addCrewName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="addCrewName" 
+                        class="form-input" 
+                        placeholder="Enter full name"
+                        required 
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="addCrewLoginId">Login PIN (ID)</label>
+                    <input 
+                        type="text" 
+                        id="addCrewLoginId" 
+                        class="form-input" 
+                        placeholder="Enter login PIN/ID"
+                        required 
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="addCrewPhone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="addCrewPhone" 
+                        class="form-input" 
+                        placeholder="Enter phone number"
+                    />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addCrewModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Crew Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_CONFIG = {
+            baseUrl: 'https://michaelcarey.app.n8n.cloud/webhook/1dfde538-c4b0-4053-857e-2ff88976b20b',
+            // Add any additional config as needed
+        };
+
+        // Global data storage
+        let allTools = [];
+        let allCrews = [];
+        let filteredTools = [];
+        let filteredCrews = [];
+        let currentView = 'inventory';
+        let crewsLoaded = false; // Track if crews have been loaded
+        let crewsLastUpdated = null; // Track last update time
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+
+        // Check authentication status
+        function checkAuth() {
+            const isLoggedIn = sessionStorage.getItem('admin_logged_in') === 'true';
+            
+            if (isLoggedIn) {
+                // User is logged in, hide lock screen and initialize dashboard
+                document.getElementById('lockScreen').classList.add('hidden');
+                document.body.classList.add('dashboard-unlocked');
+                initializePage();
+            } else {
+                // User is not logged in, show lock screen
+                document.getElementById('lockScreen').classList.remove('hidden');
+                document.body.classList.remove('dashboard-unlocked');
+                document.getElementById('pinInput').focus();
+            }
+        }
+
+        // Handle lock screen form submission
+        function handleLockSubmit(event) {
+            event.preventDefault();
+            
+            const pinInput = document.getElementById('pinInput');
+            const errorDiv = document.getElementById('lockError');
+            const pin = pinInput.value.trim();
+            
+            // Clear previous error
+            errorDiv.textContent = '';
+            pinInput.classList.remove('error');
+            
+            // Validate PIN
+            if (pin === '1234') {
+                // Success: Set sessionStorage and unlock dashboard
+                sessionStorage.setItem('admin_logged_in', 'true');
+                document.getElementById('lockScreen').classList.add('hidden');
+                document.body.classList.add('dashboard-unlocked');
+                pinInput.value = '';
+                initializePage();
+            } else {
+                // Failure: Show error and shake input
+                errorDiv.textContent = 'Incorrect PIN';
+                pinInput.classList.add('error');
+                pinInput.value = '';
+                setTimeout(() => {
+                    pinInput.classList.remove('error');
+                }, 500);
+            }
+        }
+
+        // Initialize page: fetch data and set up event listeners
+        async function initializePage() {
+            // Lazy Loading: Only fetch Tools on initial load
+            await fetchTools();
+            setupEventListeners();
+            
+            // Show the add tool button initially (inventory is default view)
+            document.getElementById('addToolBtn').style.display = 'flex';
+            document.getElementById('addCrewBtn').style.display = 'none';
+        }
+
+        // Fetch tools from backend
+        async function fetchTools() {
+            // Show loading state inside the table
+            const tbody = document.getElementById('inventoryTableBody');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="5" class="loading">Loading inventory...</td></tr>';
+            }
+
+            try {
+                const response = await callWebhook('get_tools');
+                console.log('Tools response:', response); // Debug log
+                if (response && response.success !== false) {
+                    allTools = Array.isArray(response) ? response : (response.data || []);
+                    filteredTools = [...allTools];
+                    renderInventoryTable();
+                } else {
+                    console.error('Failed to fetch tools:', response);
+                    showError('inventoryTableBody', 'Failed to load inventory data.');
+                }
+            } catch (error) {
+                console.error('Error fetching tools:', error);
+                showError('inventoryTableBody', 'Error loading inventory data.');
+            }
+        }
+
+        // Fetch crews from backend
+        async function fetchCrews(showLoading = true) {
+            if (showLoading) {
+                // Show loading state inside the table
+                const tbody = document.getElementById('crewTableBody');
+                tbody.innerHTML = '<tr><td colspan="4" class="loading">Loading crew list...</td></tr>';
+            }
+
+            try {
+                const response = await callWebhook('get_crews');
+                console.log('Crews response:', response); // Debug log
+                if (response && response.success !== false) {
+                    allCrews = Array.isArray(response) ? response : (response.data || []);
+                    filteredCrews = [...allCrews];
+                    crewsLoaded = true;
+                    renderCrewTable();
+                } else {
+                    console.error('Failed to fetch crews:', response);
+                    showError('crewTableBody', 'Failed to load crew data.');
+                }
+            } catch (error) {
+                console.error('Error fetching crews:', error);
+                showError('crewTableBody', 'Error loading crew data.');
+            }
+        }
+
+        // Generic webhook caller (Switchboard Pattern)
+        async function callWebhook(action, data = {}) {
+            try {
+                const url = API_CONFIG.baseUrl;
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: action,
+                        ...data
+                    })
+                };
+
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error(`Error calling webhook ${action}:`, error);
+                throw error;
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Nav link switching
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const viewName = link.dataset.view;
+                    switchView(viewName === 'inventory' ? 'inventory' : 'crew');
+                });
+            });
+
+            // Search input
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                filterCurrentTable(e.target.value);
+            });
+
+            // Form submissions
+            document.getElementById('toolEditForm').addEventListener('submit', handleToolEdit);
+            document.getElementById('crewEditForm').addEventListener('submit', handleCrewEdit);
+            document.getElementById('addToolForm').addEventListener('submit', handleAddTool);
+            document.getElementById('addCrewForm').addEventListener('submit', handleAddCrew);
+
+            // Close modals on overlay click
+            document.getElementById('addToolModal').addEventListener('click', (e) => {
+                if (e.target.id === 'addToolModal') {
+                    closeModal('addToolModal');
+                }
+            });
+
+            document.getElementById('addCrewModal').addEventListener('click', (e) => {
+                if (e.target.id === 'addCrewModal') {
+                    closeModal('addCrewModal');
+                }
+            });
+        }
+
+        // Switch between views
+        async function switchView(view) {
+            currentView = view;
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', 
+                    (view === 'inventory' && link.dataset.view === 'inventory') ||
+                    (view === 'crew' && link.dataset.view === 'crew')
+                );
+            });
+
+            // Show/hide views
+            document.getElementById('inventoryView').style.display = view === 'inventory' ? 'block' : 'none';
+            document.getElementById('crewView').style.display = view === 'crew' ? 'block' : 'none';
+
+            // Show/hide add buttons based on current view
+            document.getElementById('addToolBtn').style.display = view === 'inventory' ? 'flex' : 'none';
+            document.getElementById('addCrewBtn').style.display = view === 'crew' ? 'flex' : 'none';
+
+            // Lazy Loading: Fetch crews when Crew view is selected (if not already loaded)
+            if (view === 'crew' && !crewsLoaded) {
+                await fetchCrews(true);
+            }
+
+            // Re-apply search filter
+            const searchValue = document.getElementById('searchInput').value;
+            filterCurrentTable(searchValue);
+        }
+
+        // Filter current table based on search
+        function filterCurrentTable(searchTerm) {
+            const term = searchTerm.toLowerCase().trim();
+            
+            if (currentView === 'inventory') {
+                if (!term) {
+                    filteredTools = [...allTools];
+                } else {
+                    filteredTools = allTools.filter(tool => {
+                        const toolName = (tool['Tool Name'] || tool.name || tool.tool_name || '').toLowerCase();
+                        const toolId = (tool['Tool ID'] || tool.id || '').toString().toLowerCase();
+                        return toolName.includes(term) || toolId.includes(term);
+                    });
+                }
+                renderInventoryTable();
+            } else {
+                if (!term) {
+                    filteredCrews = [...allCrews];
+                } else {
+                    filteredCrews = allCrews.filter(crew => {
+                        const name = (crew.name || '').toLowerCase();
+                        const loginId = (crew.login_id || crew.loginId || '').toString().toLowerCase();
+                        const phone = (crew.phone || '').toString();
+                        return name.includes(term) || loginId.includes(term) || phone.includes(term);
+                    });
+                }
+                renderCrewTable();
+            }
+        }
+
+        // Render inventory table
+        function renderInventoryTable() {
+            const tbody = document.getElementById('inventoryTableBody');
+            
+            if (filteredTools.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-state-icon">📦</div>
+                            <div>No tools found</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredTools.map(tool => {
+                // Handle API field names (Tool Name has a space)
+                const toolName = tool['Tool Name'] || tool.name || tool.tool_name || 'N/A';
+                const toolId = tool.id;
+                
+                return `
+                <tr>
+                    <td class="photo-cell">
+                        ${tool.photo ? 
+                            `<img src="${tool.photo}" alt="${toolName}" class="photo" />` : 
+                            `<div class="photo" style="background: #2a2a2a; display: flex; align-items: center; justify-content: center; color: #666;">📦</div>`
+                        }
+                    </td>
+                    <td>${escapeHtml(toolName)}</td>
+                    <td>
+                        <span class="status-badge status-${(tool.status || 'available').toLowerCase().replace(' ', '-')}">
+                            ${escapeHtml(tool.status || 'Available')}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="condition-badge condition-${(tool.condition || 'good').toLowerCase()}">
+                            ${escapeHtml(capitalizeFirst(tool.condition || 'Good'))}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="edit-btn" onclick="openToolEditModal(${toolId})">
+                            ✏️ Edit
+                        </button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        // Render crew table
+        function renderCrewTable() {
+            const tbody = document.getElementById('crewTableBody');
+            
+            if (filteredCrews.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div class="empty-state-icon">👥</div>
+                            <div>No crew members found</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredCrews.map(crew => {
+                // Handle API field names - API returns login_id, name, phone
+                const name = crew.name || 'N/A';
+                const loginId = crew.login_id || crew.loginId || 'N/A';
+                const phone = crew.phone || 'N/A';
+                const crewId = crew.id || crew.login_id; // Use login_id as ID if no id field
+                
+                return `
+                <tr>
+                    <td>${escapeHtml(name)}</td>
+                    <td>${escapeHtml(loginId)}</td>
+                    <td>${escapeHtml(phone)}</td>
+                    <td>
+                        <button class="edit-btn" onclick="openCrewEditModal('${crewId}')">
+                            ✏️ Edit
+                        </button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        // Open tool edit modal
+        function openToolEditModal(toolId) {
+            const tool = allTools.find(t => t.id === toolId);
+            if (!tool) return;
+
+            const toolName = tool['Tool Name'] || tool.name || tool.tool_name || '';
+
+            document.getElementById('toolEditId').value = tool.id;
+            document.getElementById('toolEditName').value = toolName;
+            document.getElementById('toolEditCondition').value = tool.condition || 'good';
+            
+            document.getElementById('toolModal').classList.add('active');
+        }
+
+        // Open crew edit modal
+        function openCrewEditModal(crewId) {
+            // Find crew by login_id (which is what we're using as ID)
+            const crew = allCrews.find(c => (c.login_id === crewId) || (c.id === crewId) || (c.loginId === crewId));
+            if (!crew) return;
+
+            const id = crew.login_id || crew.id || crewId;
+            const name = crew.name || '';
+            const phone = crew.phone || '';
+
+            document.getElementById('crewEditId').value = id;
+            document.getElementById('crewEditName').value = name;
+            document.getElementById('crewEditPhone').value = phone;
+            
+            document.getElementById('crewModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            // Clear form inputs when closing add modals
+            if (modalId === 'addToolModal') {
+                document.getElementById('addToolForm').reset();
+            }
+            if (modalId === 'addCrewModal') {
+                document.getElementById('addCrewForm').reset();
+            }
+        }
+
+        // Open add tool modal
+        function openAddToolModal() {
+            document.getElementById('addToolModal').classList.add('active');
+            document.getElementById('addToolName').focus();
+        }
+
+        // Open add crew modal
+        function openAddCrewModal() {
+            document.getElementById('addCrewModal').classList.add('active');
+            document.getElementById('addCrewName').focus();
+        }
+
+        // Handle add tool form submission
+        async function handleAddTool(e) {
+            e.preventDefault();
+            
+            const toolName = document.getElementById('addToolName').value.trim();
+            const toolId = document.getElementById('addToolId').value.trim();
+
+            // Validation
+            if (!toolId) {
+                alert('Tool ID is required.');
+                return;
+            }
+            if (!toolName) {
+                alert('Tool Name is required.');
+                return;
+            }
+
+            try {
+                const response = await callWebhook('add_tool', { 
+                    tool_name: toolName, 
+                    tool_id: toolId 
+                });
+                
+                if (response && response.success !== false) {
+                    // Close modal and clear form
+                    closeModal('addToolModal');
+                    
+                    // Refresh the tool list
+                    await fetchTools();
+                    
+                    // Re-apply search filter
+                    filterCurrentTable(document.getElementById('searchInput').value);
+                } else {
+                    alert('Failed to add tool. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error adding tool:', error);
+                alert('Error adding tool. Please try again.');
+            }
+        }
+
+        // Handle add crew form submission
+        async function handleAddCrew(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('addCrewName').value.trim();
+            const loginId = document.getElementById('addCrewLoginId').value.trim();
+            const phoneNumber = document.getElementById('addCrewPhone').value.trim();
+
+            // Validation
+            if (!loginId) {
+                alert('Login PIN (ID) is required.');
+                return;
+            }
+            if (!name) {
+                alert('Full Name is required.');
+                return;
+            }
+
+            try {
+                const response = await callWebhook('add_crew', { 
+                    name: name, 
+                    login_id: loginId,
+                    phone_number: phoneNumber || ''
+                });
+                
+                if (response && response.success !== false) {
+                    // Close modal and clear form
+                    closeModal('addCrewModal');
+                    
+                    // Refresh the crew list
+                    await fetchCrews(true);
+                    
+                    // Re-apply search filter
+                    filterCurrentTable(document.getElementById('searchInput').value);
+                } else {
+                    alert('Failed to add crew member. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error adding crew:', error);
+                alert('Error adding crew member. Please try again.');
+            }
+        }
+
+        // Handle tool edit form submission
+        async function handleToolEdit(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('toolEditId').value;
+            const name = document.getElementById('toolEditName').value;
+            const condition = document.getElementById('toolEditCondition').value;
+
+            try {
+                const response = await callWebhook('update_tool', { id, name, condition });
+                
+                if (response && response.success !== false) {
+                    // Update local data
+                    const toolIndex = allTools.findIndex(t => t.id == id);
+                    if (toolIndex !== -1) {
+                        // Update Tool Name field (with space)
+                        allTools[toolIndex]['Tool Name'] = name;
+                        allTools[toolIndex].condition = condition;
+                    }
+                    
+                    // Re-apply filters and re-render
+                    filterCurrentTable(document.getElementById('searchInput').value);
+                    
+                    closeModal('toolModal');
+                } else {
+                    alert('Failed to update tool. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error updating tool:', error);
+                alert('Error updating tool. Please try again.');
+            }
+        }
+
+        // Handle crew edit form submission
+        async function handleCrewEdit(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('crewEditId').value;
+            const name = document.getElementById('crewEditName').value;
+            const phone = document.getElementById('crewEditPhone').value;
+
+            try {
+                const response = await callWebhook('update_crew', { id, name, phone });
+                
+                if (response && response.success !== false) {
+                    // Re-fetch crew list as requested
+                    await fetchCrews();
+                    
+                    // Re-apply filters
+                    filterCurrentTable(document.getElementById('searchInput').value);
+                    
+                    closeModal('crewModal');
+                } else {
+                    alert('Failed to update crew member. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error updating crew:', error);
+                alert('Error updating crew member. Please try again.');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear sessionStorage and reload page (locking it again)
+                sessionStorage.removeItem('admin_logged_in');
+                window.location.reload();
+            }
+        }
+
+        // Utility functions
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function capitalizeFirst(str) {
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        }
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.innerHTML = `<tr><td colspan="100%" class="empty-state">${message}</td></tr>`;
+            }
+        }
+
+        // Close modals on overlay click
+        document.getElementById('toolModal').addEventListener('click', (e) => {
+            if (e.target.id === 'toolModal') {
+                closeModal('toolModal');
+            }
+        });
+
+        document.getElementById('crewModal').addEventListener('click', (e) => {
+            if (e.target.id === 'crewModal') {
+                closeModal('crewModal');
+            }
+        });
+    </script>
+</body>
+</html>
+
